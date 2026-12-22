@@ -1,0 +1,270 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Kinetic Glass design system — Amir Sohail portfolio.
+ * Dark + light themes, swappable accent driven by --accent / --accent-foreground
+ * which the ThemeProvider writes on <html>.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-2: var(--accent-2);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted-fg);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-primary-foreground: var(--accent-foreground);
+  --color-sidebar-accent: var(--surface-2);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--accent);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* accent defaults; overwritten at runtime by the accent picker */
+  --accent: oklch(0.79 0.14 206);
+  --accent-foreground: oklch(0.16 0.012 265);
+  --accent-2: oklch(0.77 0.16 70);
+
+  /* light theme */
+  --background: oklch(0.985 0.003 90);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.004 260);
+  --foreground: oklch(0.19 0.015 265);
+  --muted-fg: oklch(0.52 0.02 260);
+  --border: oklch(0.9 0.008 260);
+  --line: oklch(0.19 0.015 265);
+  --destructive: oklch(0.58 0.23 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --grid-line: oklch(0.19 0.015 265 / 5%);
+}
+
+.dark {
+  --background: oklch(0.17 0.014 265);
+  --surface: oklch(0.216 0.016 265);
+  --surface-2: oklch(0.255 0.018 265);
+  --foreground: oklch(0.955 0.006 265);
+  --muted-fg: oklch(0.68 0.018 258);
+  --border: oklch(1 0 0 / 11%);
+  --line: oklch(1 0 0);
+  --destructive: oklch(0.65 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --grid-line: oklch(1 0 0 / 4%);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes tilt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@utility sheen {
+  background-image: linear-gradient(
+    115deg,
+    var(--accent) 0%,
+    var(--foreground) 25%,
+    var(--accent-2) 50%,
+    var(--foreground) 75%,
+    var(--accent) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 7s linear infinite;
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility tilt-float {
+  animation: tilt 9s ease-in-out infinite;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 65%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+/* Rich text rendering for admin-authored project descriptions */
+@utility richtext {
+  color: var(--muted-fg);
+  line-height: 1.75;
+
+  & h1,
+  & h2,
+  & h3 {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-weight: 800;
+    margin: 1.75rem 0 0.75rem;
+  }
+  & h1 {
+    font-size: 1.75rem;
+  }
+  & h2 {
+    font-size: 1.4rem;
+  }
+  & h3 {
+    font-size: 1.15rem;
+  }
+  & p {
+    margin: 0.85rem 0;
+  }
+  & a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    color: var(--foreground);
+  }
+  & ul,
+  & ol {
+    margin: 0.85rem 0;
+    padding-left: 1.4rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li {
+    margin: 0.35rem 0;
+  }
+  & blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+  }
+  & pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    margin: 1rem 0;
+  }
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+  & img {
+    border-radius: var(--radius);
+    margin: 1rem 0;
+    max-width: 100%;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  & th,
+  & td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
